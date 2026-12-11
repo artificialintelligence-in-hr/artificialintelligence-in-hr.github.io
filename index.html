@@ -88,6 +88,34 @@
         var(--deep);
       color: var(--white);
     }
+    .hero-photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2.5 / 1;
+      margin: 0 0 clamp(1.8rem, 4vw, 3rem);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      background: var(--deep-soft);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .hero-photo figcaption {
+      position: absolute;
+      right: .8rem;
+      bottom: .8rem;
+      max-width: calc(100% - 1.6rem);
+      padding: .4rem .7rem;
+      border-radius: .5rem;
+      background: rgba(20,48,71,.82);
+      color: #fff;
+      font-size: .76rem;
+    }
+    .hero-photo a { color: inherit; text-underline-offset: .15em; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 3rem; align-items: center; }
     .eyebrow {
       margin: 0 0 .9rem;
@@ -248,7 +276,21 @@
 
   <main id="main">
     <section class="hero">
-      <div class="wrap hero-grid">
+      <div class="wrap">
+        <figure class="hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1603201667230-bd139210db18?auto=format&amp;fit=crop&amp;crop=faces&amp;w=2200&amp;h=880&amp;q=80"
+            alt="Four colleagues collaborating around a laptop in a modern office."
+            width="2200"
+            height="880"
+            loading="eager"
+            fetchpriority="high"
+            referrerpolicy="no-referrer">
+          <figcaption>
+            Photo by <a href="https://unsplash.com/photos/people-collaborating-in-modern-office-workspace-UpsEF48wAgk" rel="noreferrer">Cherrydeck</a> on <a href="https://unsplash.com/license" rel="noreferrer">Unsplash</a>
+          </figcaption>
+        </figure>
+        <div class="hero-grid">
         <div>
           <p class="eyebrow">Practical AI for service &amp; sales operations</p>
           <h1>Less busywork. Clearer processes. Better customer discovery.</h1>
@@ -264,6 +306,7 @@
           <div class="loop-step"><span class="step-number">2</span><span><strong>Assist</strong><span>Let AI draft, organize, and suggest next steps.</span></span></div>
           <div class="loop-step"><span class="step-number">3</span><span><strong>Learn</strong><span>Review outcomes and improve the process.</span></span></div>
         </aside>
+        </div>
       </div>
     </section>
 
