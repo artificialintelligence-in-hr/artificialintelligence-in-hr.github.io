@@ -91,8 +91,9 @@
     .hero-photo {
       position: relative;
       overflow: hidden;
-      aspect-ratio: 2.5 / 1;
-      margin: 0 0 clamp(1.8rem, 4vw, 3rem);
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: var(--radius);
       background: var(--deep-soft);
@@ -104,18 +105,7 @@
       object-fit: cover;
       object-position: center 45%;
     }
-    .hero-photo figcaption {
-      position: absolute;
-      right: .8rem;
-      bottom: .8rem;
-      max-width: calc(100% - 1.6rem);
-      padding: .4rem .7rem;
-      border-radius: .5rem;
-      background: rgba(20,48,71,.82);
-      color: #fff;
-      font-size: .76rem;
-    }
-    .hero-photo a { color: inherit; text-underline-offset: .15em; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 3rem; align-items: center; }
     .eyebrow {
       margin: 0 0 .9rem;
@@ -151,29 +141,6 @@
     .button:hover { background: #c8e7ff; }
     .button.secondary { border-color: #75918a; background: transparent; color: var(--white); }
     .button.secondary:hover { background: rgba(255,255,255,.08); }
-    .loop-card {
-      padding: 1.5rem;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.07);
-      box-shadow: 0 24px 60px rgba(0,0,0,.12);
-    }
-    .loop-card h2 { margin-bottom: 1.2rem; font-size: 1rem; }
-    .loop-step { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; padding-block: .75rem; }
-    .loop-step + .loop-step { border-top: 1px solid rgba(255,255,255,.14); }
-    .step-number {
-      display: grid;
-      width: 1.8rem;
-      aspect-ratio: 1;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--blue-accent);
-      color: var(--deep);
-      font-size: .8rem;
-      font-weight: 800;
-    }
-    .loop-step strong { display: block; }
-    .loop-step span:last-child { color: #c8dff0; font-size: .9rem; }
     .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
     .section-header { max-width: 700px; margin-bottom: 2rem; }
     .section-kicker { margin-bottom: .65rem; color: #4f7696; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
@@ -243,7 +210,7 @@
     .site-footer a { color: var(--deep); }
     @media (max-width: 760px) {
       .hero-grid, .two-column { grid-template-columns: 1fr; gap: 2rem; }
-      .loop-card { max-width: 35rem; }
+      .hero-photo { aspect-ratio: 16 / 10; }
       .callout { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
@@ -277,35 +244,26 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <figure class="hero-photo">
-          <img
-            src="https://images.unsplash.com/photo-1603201667230-bd139210db18?auto=format&amp;fit=crop&amp;crop=faces&amp;w=2200&amp;h=880&amp;q=80"
-            alt="Four colleagues collaborating around a laptop in a modern office."
-            width="2200"
-            height="880"
-            loading="eager"
-            fetchpriority="high"
-            referrerpolicy="no-referrer">
-          <figcaption>
-            Photo by <a href="https://unsplash.com/photos/people-collaborating-in-modern-office-workspace-UpsEF48wAgk" rel="noreferrer">Cherrydeck</a> on <a href="https://unsplash.com/license" rel="noreferrer">Unsplash</a>
-          </figcaption>
-        </figure>
+        
         <div class="hero-grid">
         <div>
           <p class="eyebrow">Practical AI for service &amp; sales operations</p>
-          <h1>Less busywork. Clearer processes. Better customer discovery.</h1>
+          <h1>Less busy work. Clearer processes. Better customer discovery.</h1>
           <p class="hero-lede">Use AI to make everyday service and sales work more efficient, turn proven processes into useful SOPs, and uncover customer groups worth understanding better. Keep people in control of every important decision.</p>
           <div class="actions">
             <a class="button" href="#workflows">Explore the opportunities</a>
             <a class="button secondary" href="#feedback">Try the feedback demo</a>
           </div>
         </div>
-        <aside class="loop-card" aria-label="A practical AI workflow">
-          <h2>A useful AI loop</h2>
-          <div class="loop-step"><span class="step-number">1</span><span><strong>Prepare</strong><span>Bring together the right customer context.</span></span></div>
-          <div class="loop-step"><span class="step-number">2</span><span><strong>Assist</strong><span>Let AI draft, organize, and suggest next steps.</span></span></div>
-          <div class="loop-step"><span class="step-number">3</span><span><strong>Learn</strong><span>Review outcomes and improve the process.</span></span></div>
-        </aside>
+        <figure class="hero-photo">
+          <img
+            src="/assets/office-team.jpg"
+            alt="Colleagues working at laptops and discussing a tablet in a bright, open-plan office."
+            width="1344"
+            height="768"
+            loading="eager"
+            fetchpriority="high">
+        </figure>
         </div>
       </div>
     </section>
