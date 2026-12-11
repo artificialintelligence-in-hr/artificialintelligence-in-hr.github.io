@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical ways AI can help customer service and sales operations work more efficiently, document SOPs, and discover new customer groups.">
+  <meta name="theme-color" content="#102c2b">
+  <title>AI for Customer Service &amp; Sales Operations</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b2a;
+      --muted: #526662;
+      --deep: #102c2b;
+      --deep-soft: #1b4240;
+      --mint: #d9f2e9;
+      --mint-pale: #f1f8f4;
+      --paper: #fbfaf6;
+      --white: #fff;
+      --line: #d9e2dc;
+      --lime: #c6e86b;
+      --coral: #f08f73;
+      --focus: #ef9d46;
+      --radius: 1.25rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -5rem;
+      z-index: 10;
+      padding: .7rem 1rem;
+      background: var(--white);
+      color: var(--deep);
+      border-radius: .5rem;
+    }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-block: 1.1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--deep);
+      font-size: .94rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 2.25rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: .75rem;
+      background: var(--lime);
+      font-size: 1.15rem;
+    }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; }
+    .site-nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .site-nav a:hover { color: var(--deep); text-decoration: underline; text-underline-offset: .25em; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3rem, 7vw, 6.5rem) 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(198,232,107,.18), transparent 28rem),
+        var(--deep);
+      color: var(--white);
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 3rem; align-items: center; }
+    .eyebrow {
+      margin: 0 0 .9rem;
+      color: var(--lime);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 13ch;
+      margin-bottom: 1.2rem;
+      font-size: clamp(2.65rem, 6.3vw, 5.5rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+    }
+    .hero-lede { max-width: 60ch; color: #d3e4dc; font-size: clamp(1.05rem, 1.8vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .button {
+      display: inline-flex;
+      min-height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      padding: .72rem 1.05rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--deep);
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button:hover { background: #d3f187; }
+    .button.secondary { border-color: #75918a; background: transparent; color: var(--white); }
+    .button.secondary:hover { background: rgba(255,255,255,.08); }
+    .loop-card {
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 24px 60px rgba(0,0,0,.12);
+    }
+    .loop-card h2 { margin-bottom: 1.2rem; font-size: 1rem; }
+    .loop-step { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; align-items: start; padding-block: .75rem; }
+    .loop-step + .loop-step { border-top: 1px solid rgba(255,255,255,.14); }
+    .step-number {
+      display: grid;
+      width: 1.8rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--deep);
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .loop-step strong { display: block; }
+    .loop-step span:last-child { color: #c5d9d1; font-size: .9rem; }
+    .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+    .section-header { max-width: 700px; margin-bottom: 2rem; }
+    .section-kicker { margin-bottom: .65rem; color: #47756a; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin-bottom: .8rem; color: var(--deep); font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; letter-spacing: -.04em; }
+    .section-header p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      padding: clamp(1.25rem, 2.5vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .card-icon { display: grid; width: 2.5rem; aspect-ratio: 1; place-items: center; margin-bottom: 1.1rem; border-radius: .8rem; background: var(--mint); font-size: 1.15rem; }
+    .card h3 { margin-bottom: .5rem; color: var(--deep); font-size: 1.15rem; }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .card ul { margin: .85rem 0 0; padding-left: 1.15rem; color: var(--muted); }
+    .card li + li { margin-top: .35rem; }
+    .two-column { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+    .tint { background: var(--mint-pale); }
+    .checklist { display: grid; gap: .8rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .checklist li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .7rem; }
+    .checklist li::before { content: "✓"; color: #2b7662; font-weight: 900; }
+    .process-list { display: grid; gap: .8rem; counter-reset: process; }
+    .process-item { display: grid; grid-template-columns: 2rem 1fr; gap: .9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }
+    .process-item::before { counter-increment: process; content: counter(process, decimal-leading-zero); color: #48796e; font-size: .8rem; font-weight: 850; }
+    .process-item strong { display: block; color: var(--deep); }
+    .process-item p { margin: .2rem 0 0; color: var(--muted); font-size: .94rem; }
+    .callout {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: clamp(1.5rem, 4vw, 2.7rem);
+      border-radius: var(--radius);
+      background: var(--deep-soft);
+      color: var(--white);
+    }
+    .callout h2 { margin-bottom: .5rem; color: var(--white); font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+    .callout p { max-width: 60ch; margin-bottom: 0; color: #d3e4dc; }
+    .feedback { background: #fff; }
+    .demo-note { padding: 1rem 1.1rem; border-left: 4px solid var(--coral); border-radius: .4rem; background: #fff2ed; color: #56332b; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.3rem; }
+    .field { display: grid; gap: .4rem; }
+    .field.full { grid-column: 1 / -1; }
+    label, legend { color: var(--deep); font-size: .92rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: .7rem .8rem;
+      border: 1px solid #aabbb3;
+      border-radius: .6rem;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+    textarea { min-height: 8rem; resize: vertical; }
+    fieldset { min-width: 0; margin: 0; padding: .85rem; border: 1px solid var(--line); border-radius: .75rem; }
+    .ratings { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .5rem; }
+    .rating-option { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); font-weight: 500; }
+    .rating-option input { width: auto; min-height: auto; accent-color: #2b7662; }
+    .help { margin: 0; color: var(--muted); font-size: .83rem; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+    .form-actions .button { border: 0; cursor: pointer; font: inherit; font-weight: 750; }
+    .form-status { min-height: 1.5rem; margin: 0; color: #7d3827; font-size: .9rem; font-weight: 700; }
+    .site-footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem; }
+    .site-footer a { color: var(--deep); }
+    @media (max-width: 760px) {
+      .hero-grid, .two-column { grid-template-columns: 1fr; gap: 2rem; }
+      .loop-card { max-width: 35rem; }
+      .callout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 1.4rem, 1120px); }
+      .site-header { align-items: flex-start; flex-direction: column; gap: .7rem; }
+      .site-nav { gap: .45rem 1rem; }
+      .grid, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .hero { padding-block: 3.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="brand" href="/" aria-label="River Observatory home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>AI in customer operations</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="#workflows">Use cases</a>
+      <a href="#sops">SOPs</a>
+      <a href="#discovery">Customer discovery</a>
+      <a href="#feedback">Feedback demo</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Practical AI for service &amp; sales operations</p>
+          <h1>Less busywork. Clearer processes. Better customer discovery.</h1>
+          <p class="hero-lede">Use AI to make everyday service and sales work more efficient, turn proven processes into useful SOPs, and uncover customer groups worth understanding better. Keep people in control of every important decision.</p>
+          <div class="actions">
+            <a class="button" href="#workflows">Explore the opportunities</a>
+            <a class="button secondary" href="#feedback">Try the feedback demo</a>
+          </div>
+        </div>
+        <aside class="loop-card" aria-label="A practical AI workflow">
+          <h2>A useful AI loop</h2>
+          <div class="loop-step"><span class="step-number">1</span><span><strong>Prepare</strong><span>Bring together the right customer context.</span></span></div>
+          <div class="loop-step"><span class="step-number">2</span><span><strong>Assist</strong><span>Let AI draft, organize, and suggest next steps.</span></span></div>
+          <div class="loop-step"><span class="step-number">3</span><span><strong>Learn</strong><span>Review outcomes and improve the process.</span></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="workflows">
+      <div class="section-header">
+        <p class="section-kicker">Everyday work, made easier</p>
+        <h2>Give teams more time for customers.</h2>
+        <p>Start with repeatable tasks that already have clear rules. AI can handle the first draft and organize information while employees check accuracy, context, and tone.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">↗</span>
+          <h3>Support conversations</h3>
+          <p>Summarize long threads, classify common requests, find approved guidance, and prepare a response for an agent to review.</p>
+          <ul><li>Less manual copying and searching</li><li>Cleaner handovers between teams</li><li>Consistent answers from approved sources</li></ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">◎</span>
+          <h3>Sales operations</h3>
+          <p>Turn meeting notes into draft CRM updates, capture follow-up actions, and surface missing information in a pipeline record.</p>
+          <ul><li>Faster admin after calls</li><li>Clearer next steps and ownership</li><li>Staff review every customer-facing update</li></ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">▤</span>
+          <h3>Standard operating procedures</h3>
+          <p>Use AI to organize approved process knowledge into searchable, step-by-step SOP drafts that are easier to maintain.</p>
+          <ul><li>Make repeat work easier to learn</li><li>Keep exceptions and escalation paths visible</li><li>Assign an owner and review date</li></ul>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">⌕</span>
+          <h3>Customer discovery</h3>
+          <p>Look for recurring needs in service themes and sales signals, then investigate promising audiences with the people who know the market.</p>
+          <ul><li>Spot emerging questions and unmet needs</li><li>Build evidence-led customer segments</li><li>Test ideas before changing outreach</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tint" id="sops">
+      <div class="wrap two-column">
+        <div>
+          <p class="section-kicker">Document what works</p>
+          <h2>Turn repeat work into SOPs people can trust.</h2>
+          <p class="muted">AI can shape notes, training materials, and resolved cases into a first draft. A process owner should verify each step before anyone relies on it.</p>
+          <ul class="checklist">
+            <li>Include the purpose, owner, version, and review date.</li>
+            <li>Show the systems and information needed at each step.</li>
+            <li>Call out exceptions, approvals, and escalation routes.</li>
+            <li>Link back to approved source material so updates are traceable.</li>
+          </ul>
+        </div>
+        <div class="process-list" aria-label="Steps for maintaining an SOP">
+          <div class="process-item"><div><strong>Capture</strong><p>Choose a frequent workflow and gather current, approved examples.</p></div></div>
+          <div class="process-item"><div><strong>Draft</strong><p>Ask AI to organize the steps, checks, decision points, and handoffs.</p></div></div>
+          <div class="process-item"><div><strong>Review</strong><p>Have the process owner test the draft and correct gaps or outdated steps.</p></div></div>
+          <div class="process-item"><div><strong>Improve</strong><p>Collect staff feedback and schedule a review when the process changes.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="discovery">
+      <div class="two-column">
+        <div>
+          <p class="section-kicker">Find new customer bases</p>
+          <h2>Use patterns to ask better market questions.</h2>
+          <p class="muted">AI can group recurring needs across appropriate service and sales data, helping teams notice audiences or use cases they may want to explore. Treat a pattern as a lead for research, not proof of demand.</p>
+        </div>
+        <div class="grid" style="grid-template-columns: 1fr;">
+          <article class="card">
+            <h3>Listen for signals</h3>
+            <p>Review suitable, permissioned data such as product questions, search themes, and service reasons.</p>
+          </article>
+          <article class="card">
+            <h3>Form a hypothesis</h3>
+            <p>Describe the shared need, the evidence behind it, and what remains uncertain.</p>
+          </article>
+          <article class="card">
+            <h3>Validate with people</h3>
+            <p>Check the idea with customer research and frontline expertise before targeting a new audience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="wrap callout">
+        <div>
+          <p class="section-kicker">Start small and learn</p>
+          <h2>Pick one workflow. Make the improvement visible.</h2>
+          <p>Set a baseline, run a limited pilot, and review quality alongside time saved. Track measures that matter to both employees and customers, such as rework, response quality, handover clarity, and customer satisfaction.</p>
+        </div>
+        <a class="button" href="#feedback">Share a service observation</a>
+      </div>
+    </section>
+
+    <section class="section feedback" id="feedback">
+      <div class="wrap two-column">
+        <div>
+          <p class="section-kicker">Help improve the service</p>
+          <h2>What should work better?</h2>
+          <p class="muted">This sample form shows one way to collect feedback on a customer interaction. Keep real feedback short, useful, and easy to act on.</p>
+          <p class="demo-note"><strong>Demo only:</strong> responses are not sent or saved. Connect a form service before collecting real feedback.</p>
+        </div>
+        <form id="feedback-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="team">Your team</label>
+              <select id="team" name="team">
+                <option value="">Choose a team (optional)</option>
+                <option>Customer service</option>
+                <option>Sales operations</option>
+                <option>Both</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email (optional)</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <fieldset class="field full">
+              <legend>How was the service?</legend>
+              <div class="ratings">
+                <label class="rating-option"><input type="radio" name="rating" value="1" required> 1</label>
+                <label class="rating-option"><input type="radio" name="rating" value="2"> 2</label>
+                <label class="rating-option"><input type="radio" name="rating" value="3"> 3</label>
+                <label class="rating-option"><input type="radio" name="rating" value="4"> 4</label>
+                <label class="rating-option"><input type="radio" name="rating" value="5"> 5</label>
+              </div>
+              <p class="help">1 = needs improvement, 5 = excellent</p>
+            </fieldset>
+            <div class="field full">
+              <label for="feedback-message">What happened, and what could be better?</label>
+              <textarea id="feedback-message" name="message" required placeholder="Share a brief suggestion or observation"></textarea>
+              <p class="help">Please leave out names and confidential customer information.</p>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Try the demo form</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>AI in customer operations</span>
+      <a href="/">Back to River Observatory</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("feedback-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("form-status").textContent =
+        "Demo only: nothing was sent or saved. Connect a form service before using this to collect feedback.";
+    });
+  </script>
+</body>
+</html>
